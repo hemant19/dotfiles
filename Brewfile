@@ -25,9 +25,9 @@ brew "zoxide"       # smart directory jumper (`z`)
 
 # --- AI & Data / Search / Text Processing (GNU parity with Linux) -----------
 brew "ast-grep"     # structural AST search & rewrite (`sg`)
-brew "coreutils"    # GNU coreutils (`gnubin` prepended in .zshenv)
+brew "coreutils"    # GNU coreutils (`timeout`/`nproc`/etc. + `g`-prefixed binaries in /opt/homebrew/bin)
 brew "curl"
-brew "findutils"    # GNU find & xargs (`gnubin` prepended in .zshenv)
+brew "findutils"    # GNU find & xargs (`gfind`/`gxargs` in /opt/homebrew/bin; avoids Python build warnings)
 brew "gawk"         # GNU awk (`gnubin` prepended in .zshenv)
 brew "gh"           # GitHub CLI
 brew "gnu-sed"      # GNU sed (`gnubin` prepended in .zshenv so `sed -i` matches Linux)

@@ -4,7 +4,7 @@ This shell and CLI environment is mirrored across **macOS (Apple Silicon)** and 
 
 ## Pre-Installed Fast CLI Toolkit (Always on `PATH`)
 
- `~/.zshenv` automatically configures `PATH` for both interactive shells and non-interactive agent commands (`zsh -c`), and disables interactive pagers (`PAGER=cat`, `GIT_PAGER=cat`, `BAT_PAGER=""`) whenever stdout is non-interactive.
+`~/.zshenv` automatically configures `PATH` for both interactive shells and non-interactive agent commands (`zsh -c`), and `~/.zprofile` restores that precedence after macOS `path_helper` in login shells. Interactive pagers (`PAGER=cat`, `GIT_PAGER=cat`, `BAT_PAGER=""`) are disabled whenever stdout is non-interactive.
 
 Prefer these fast, deterministic tools over slow ad-hoc Python/Node one-liners or legacy POSIX loops:
 
@@ -17,8 +17,8 @@ Prefer these fast, deterministic tools over slow ad-hoc Python/Node one-liners o
   - `jq`: Query, filter, and transform JSON safely instead of regex-grepping JSON.
   - `yq` (`mikefarah/yq` v4): Query and edit YAML, TOML, XML, CSV, and JSON in place (`yq -i '.foo = "bar"' file.yaml`).
 - **Text Replacement & GNU Userland Parity (`macOS` == `Linux`):**
-  - **GNU tools are first on `PATH` on macOS too** (`gnu-sed`, `coreutils`, `grep`, `findutils`, `gawk` via Homebrew `gnubin` in `~/.zshenv`).
-  - Standard GNU syntax works identically on both Mac and `agni`: `sed -i 's/old/new/g' file` (no BSD `sed -i ''` workaround needed), `grep -P`, `find -printf`, `timeout`, `realpath`, `stat -c`.
+  - **GNU `sed`, `grep`, and `awk` are first on `PATH` on macOS too** (`gnu-sed`, `grep`, `gawk` via Homebrew `gnubin` in `~/.zshenv`), so `sed -i 's/old/new/g' file` (no BSD `sed -i ''` workaround needed), `grep -P`, and GNU `awk` work identically on Mac and `agni`.
+  - **Coreutils & Findutils (`macOS`):** Non-conflicting GNU coreutils (`timeout`, `nproc`, `numfmt`, `shuf`, `tac`, `shred`) are directly on `PATH` via `/opt/homebrew/bin`. `coreutils`/`findutils` `gnubin` dirs are intentionally omitted from `PATH` to avoid breaking Homebrew GMP/Python builds: prefer `fd` over `find`, and use `g`-prefixed commands on macOS (`gstat -c`, `gdate -d`, `grealpath`, `greadlink -f`, `gfind -printf`, `gxargs`) when GNU-specific flags are needed.
   - `sd`: Clean literal (`sd -F 'before' 'after' file`) or Rust-regex in-place replacement without slash-escaping issues.
 - **Diffs, Git, Shell Quality & Benchmarking:**
   - `gh`: GitHub CLI for PRs, issues, actions, and API calls.

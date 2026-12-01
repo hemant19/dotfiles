@@ -39,8 +39,8 @@ Cross-platform dotfiles repository for **macOS (Apple Silicon)** and **`agni` (U
 ## Where to Put Changes
 
 - **Shell (`zsh/`):**
-  - `zsh/.zshenv` — universal `PATH` (including macOS Homebrew `gnubin` for GNU `sed`/`awk`/`grep`/`find`/`coreutils` parity with Linux, `mise` shims, `~/.local/bin`), `RIPGREP_CONFIG_PATH`, and non-TTY pager disabling for AI agents. Must emit **zero output**.
-  - `zsh/.zprofile` — login-shell env (`HOMEBREW_*`, `~/.zprofile.local`).
+  - `zsh/.zshenv` — universal `PATH` (including macOS Homebrew `gnubin` for GNU `sed`/`awk`/`grep` parity with Linux, `mise` shims, `~/.local/bin`), `RIPGREP_CONFIG_PATH`, and non-TTY pager disabling for AI agents. Must emit **zero output**.
+  - `zsh/.zprofile` — login-shell env (restores `PATH` precedence after macOS `/etc/zprofile` `path_helper`, exports `HOMEBREW_*`, sources `~/.zprofile.local`).
   - `zsh/.zshrc` — single-file interactive config: Powerlevel10k instant prompt, options & 100k history, `compinit`, cached `vivid` `LS_COLORS`, `FZF_*` defaults, plugins (`powerlevel10k`, `fzf-tab`, `zsh-autosuggestions`, `fzf`, `atuin`, `zoxide --cmd cd`), interactive aliases (`eza`, `cat` -> `bat --paging=never`, `z`/`zi`, `rgh`, `dft`), functions (`tm`, `ts`, `y`, `help`, lazy `sdk`), `~/.zshrc.local`, `~/.p10k.zsh`, and `fast-syntax-highlighting` strictly last. Always exit functions with `return`, never `exit`.
   - `~/.zshrc.local` / `~/.zshenv.local` *(untracked in `$HOME`)* — host-specific paths, credentials, work SDKs.
 

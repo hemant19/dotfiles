@@ -1,8 +1,14 @@
 # Login shell environment.
-# Core PATH (including Homebrew, mise shims, ~/.local/bin, and macOS GNU userland)
-# is already configured in ~/.zshenv so non-login shells and AI agents share it.
+# Core PATH (including Homebrew, mise shims, ~/.local/bin, and macOS GNU sed/grep/awk)
+# is configured in ~/.zshenv so non-login shells and AI agents share it.
+# On macOS, /etc/zprofile runs `path_helper` after ~/.zshenv and prepends /usr/bin,
+# so we re-apply `_dotfiles_configure_path` here to restore Homebrew & user precedence.
 
 typeset -U path PATH
+
+if (( $+functions[_dotfiles_configure_path] )); then
+  _dotfiles_configure_path
+fi
 
 if [[ "$OSTYPE" == darwin* && -x /opt/homebrew/bin/brew ]]; then
   export HOMEBREW_PREFIX="/opt/homebrew"
