@@ -155,6 +155,64 @@ zstyle ':fzf-tab:complete:git-(checkout|switch):*' fzf-preview \
 # 8. Interactive Aliases (scripts & non-interactive `zsh -c` stay unaffected)
 # ------------------------------------------------------------------------------
 if (( $+commands[eza] )); then
+  # Disable --icons on ~/gdrive paths so eza doesn't openat/getdents64 every
+  # FUSE subdirectory (rclone reports st_nlink=1) to check if folders are empty.
+  function eza() {
+    if [[ ! -d "$HOME/gdrive" ]]; then
+      command eza "$@"
+      return
+    fi
+
+    local _gdrive="${HOME:A}/gdrive"
+    local _in_gdrive=0 _has_path=0 _skip_next=0 _after_dd=0 _arg _abs
+    for _arg in "$@"; do
+      if (( _skip_next )); then
+        _skip_next=0
+        continue
+      fi
+      if (( ! _after_dd )); then
+        if [[ "$_arg" == "--" ]]; then
+          _after_dd=1
+          continue
+        elif [[ "$_arg" == -* ]]; then
+          case "$_arg" in
+            -L|--level|-w|--width|-I|--ignore-glob|-s|--sort|-t|--time|--time-style|--color-scale-mode)
+              _skip_next=1 ;;
+          esac
+          continue
+        fi
+      fi
+      _has_path=1
+      _abs="${_arg:A}"
+      if [[ "$_abs" == "$_gdrive" || "$_abs" == "$_gdrive"/* ]]; then
+        _in_gdrive=1
+        break
+      fi
+    done
+
+    if (( ! _has_path )); then
+      _abs="${PWD:A}"
+      [[ "$_abs" == "$_gdrive" || "$_abs" == "$_gdrive"/* ]] && _in_gdrive=1
+    fi
+
+    if (( _in_gdrive )); then
+      local -a _args=()
+      _after_dd=0
+      for _arg in "$@"; do
+        if (( ! _after_dd )) && [[ "$_arg" == "--" ]]; then
+          _args+=(--icons=never --)
+          _after_dd=1
+        else
+          _args+=("$_arg")
+        fi
+      done
+      (( ! _after_dd )) && _args+=(--icons=never)
+      command eza "${_args[@]}"
+    else
+      command eza "$@"
+    fi
+  }
+
   alias ls='eza --color=auto --group-directories-first --icons=auto'
   alias ll='eza -la --icons=auto --octal-permissions --group-directories-first --color=auto'
   alias l='eza -bGF --header --git --color=auto --group-directories-first --icons=auto'
